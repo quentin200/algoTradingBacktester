@@ -88,7 +88,7 @@ if st.button("Run Grid Search"):
     tp_list=[0.01, 0.02, 0.03, 0.05, 0.1]
 
     with st.spinner("Running grid search..."):
-        results = grid_search(data, sma_short_list, sma_long_list, sl_list, tp_list)
+        results = grid_search(data, sma_short_list, sma_long_list, sl_list, tp_list, fee)
         best_params = get_best(results)
 
     st.write("Best Parameters:")
@@ -108,7 +108,6 @@ if st.button("Run Multi-Stock Backtest"):
     avg_return = df_multi["return"].mean()
     outperf = (df_multi["excess"] > 0).mean()
 
-    st.write("Average Metrics:")
     st.write(f"Average Sharpe: {avg_sharpe:.2f}")
     st.write(f"Average Return: {avg_return:.2%}")
     st.write(f"Outperformance Rate: {outperf:.0%}")
@@ -151,7 +150,8 @@ if mode == "Custom Sample":
             smaSmall,
             smaLarge,
             stopLoss,
-            takeProfit
+            takeProfit,
+            fee
         )
 
         st.dataframe(df_multi)
@@ -203,7 +203,8 @@ elif mode == "By Sector":
             smaSmall,
             smaLarge,
             stopLoss,
-            takeProfit
+            takeProfit,
+            fee
         )
 
         st.dataframe(df_multi)
