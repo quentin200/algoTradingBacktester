@@ -15,6 +15,7 @@ def backtest(df, capital, stopLoss, takeProfit, fee=0):
 
 
     for i in range(1, len(df)):
+        was_in_position = in_position # to check if we were in position before this iteration
         price = df["Close"].iloc[i]
         if isinstance(price, pd.Series):
             price = price.iloc[0]
@@ -61,7 +62,7 @@ def backtest(df, capital, stopLoss, takeProfit, fee=0):
                 prev_portfolio = prev_portfolio * (1 - fee)
                 trade += 1
         
-        if in_position:
+        if was_in_position:
             ret = df["returns"].iloc[i]
             if pd.isna(ret):
                 ret = 0
@@ -69,6 +70,7 @@ def backtest(df, capital, stopLoss, takeProfit, fee=0):
         else:
             new_portfolio = prev_portfolio
         portfolio.append(new_portfolio)
+
     
     df = df.copy()
     df["portfolio"] = portfolio
