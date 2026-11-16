@@ -3,7 +3,6 @@ def backtest(df, capital, stopLoss, takeProfit, fee=0):
     # variables for stop-loss and take-profit
     in_position = False
     entry_price = 0
-    trade = 0
     trades = []
     entryIndex = 0
 
@@ -28,7 +27,6 @@ def backtest(df, capital, stopLoss, takeProfit, fee=0):
                 entryIndex = df.index[i]
                 in_position = True
                 prev_portfolio = prev_portfolio * (1 - fee) 
-                trade+=1
         
         # if in pos
         else:
@@ -60,7 +58,6 @@ def backtest(df, capital, stopLoss, takeProfit, fee=0):
                 entryIndex = None
 
                 prev_portfolio = prev_portfolio * (1 - fee)
-                trade += 1
         
         if was_in_position:
             ret = df["returns"].iloc[i]
@@ -84,7 +81,7 @@ def backtest(df, capital, stopLoss, takeProfit, fee=0):
     # strategy return : signal * return
     df["strategy_returns"] = df["portfolio"] .pct_change().fillna(0)
 
-    df["trades"] = trade
+    df["trades"] = len(trades)
     
     df["cummax"] = df["portfolio"].cummax()
     df["drawdown"] = (df["portfolio"] - df["cummax"]) / df["cummax"]
