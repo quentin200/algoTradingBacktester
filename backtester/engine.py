@@ -32,9 +32,9 @@ def backtest(df, capital, stopLoss, takeProfit, fee=0):
         else:
             exit_trade = False
 
-            if price < entry_price * (1 - stopLoss):
+            if stopLoss > 0 and price < entry_price * (1 - stopLoss):
                 exit_trade = True
-            elif price > entry_price * (1 + takeProfit):
+            elif takeProfit>0 and price > entry_price * (1 + takeProfit):
                 exit_trade = True
             elif df["Signal"].iloc[i] == 0:
                 exit_trade = True
