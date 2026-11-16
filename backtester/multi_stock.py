@@ -8,9 +8,9 @@ from backtester.metrics import calculate_metrics
 def run_multi_stock_backtest(tickers, period, sma_short, sma_long, stopLoss, takeProfit, fee):
     results = []
     for ticker in tickers:
-        data = yf.download(ticker, period=period)
-        if data.empty:
-            print(f"Invalid ticker: {ticker}")
+        data = yf.download(ticker, period=period, progress=False)
+        if len(data)<=sma_long:  # Check if data is sufficient for the long SMA
+            print(f"Skipping {ticker}, not enough data")
             continue
         df = data.copy()
         df = SMA(df, sma_short, sma_long)
