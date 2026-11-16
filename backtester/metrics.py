@@ -5,12 +5,13 @@ def calculate_metrics(df):
     total_return = (final_value - initial_value) / initial_value # percentage change
 
     # Volatility
-    volatility = df["strategy_returns"].std()
+    daily_volatility = df["strategy_returns"].std()
+    volatility = daily_volatility * (252 ** 0.5) # annualize the volatility
 
     #sharpe ratio
     mean_return = df["strategy_returns"].mean()
-    if volatility != 0:
-        sharpe_ratio = (mean_return / volatility) * (252 ** 0.5) # annualize the sharpe ratio
+    if daily_volatility != 0:
+        sharpe_ratio = (mean_return / daily_volatility) * (252 ** 0.5) # annualize the sharpe ratio
     else:
         sharpe_ratio = 0
 

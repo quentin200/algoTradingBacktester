@@ -65,7 +65,7 @@ col4.metric("Market Return:", f"{metrics['market_return']:.2%}")
 col5.metric("Excess Return:", f" {metrics['excess_return']:.2%}")
 
 col6, col7, col8, col9 = st.columns(4)
-col6.metric("Volatility:", f" {metrics['volatility']:.4f}")
+col6.metric("Volatility:", f" {metrics['volatility']:.2%}")
 col7.metric("Sharpe Ratio:", f" {metrics['sharpe_ratio']:.2f}")
 col8.metric("Max Drawdown:", f" {metrics['max_drawdown']:.2%}")
 col9.metric("Num of trades:", f" {metrics['trades']}")
