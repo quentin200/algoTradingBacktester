@@ -19,7 +19,8 @@ data = SMA(data, 20, 50)
 #backest the strategy
 capital = 10000
 stopLoss = 0.05 # 10% stop loss
-data = backtest(data, capital, stopLoss)
+takeProfit = 0.1 # 10% take profit
+data, trades = backtest(data, capital, stopLoss, takeProfit)
 
 # ploting
 plt.plot(data["portfolio"], label="Strategy Portfolio")

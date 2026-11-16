@@ -11,7 +11,7 @@ def grid_search(data, sma_short_list, sma_long_list, sl_list, tp_list):
             continue # skip invalid combinations
         df = data[["Close"]].copy(deep=True)
         df = SMA(df, sma_short, sma_long)
-        df = backtest(df, 10000, sl, tp)
+        df, _ = backtest(df, 10000, sl, tp)
         metrics = calculate_metrics(df)
         results.append({
             "sma short": sma_short,

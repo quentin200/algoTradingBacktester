@@ -14,7 +14,7 @@ def run_multi_stock_backtest(tickers, period, sma_short, sma_long, stopLoss, tak
             continue
         df = data.copy()
         df = SMA(df, sma_short, sma_long)
-        df = backtest(df, 10000, stopLoss, takeProfit, fee)
+        df, _ = backtest(df, 10000, stopLoss, takeProfit, fee)
         metrics = calculate_metrics(df)
         results.append({
             "ticker": ticker,
